@@ -8,8 +8,8 @@ This repository contains the DevOps design deliverables for the **sync-service**
 
 ```
 ├── docs/
-│   ├── ci-cd-design.md          # Part 1 – CI/CD pipeline design
-│   └── infrastructure-design.md # Part 2 – Infrastructure design + architecture diagram
+│   ├── ci-cd-design.pdf          # Part 1 – CI/CD pipeline design
+│   └── infrastructure-design.pdf # Part 2 – Infrastructure design + architecture diagram
 ├── pipeline/
 │   └── Jenkinsfile              # Declarative Jenkins pipeline (skeleton)
 ├── diagrams/
@@ -24,9 +24,9 @@ This repository contains the DevOps design deliverables for the **sync-service**
 
 | # | Deliverable | File |
 |---|-------------|------|
-| 1 | CI/CD Design Document | [`docs/ci-cd-design.md`](docs/ci-cd-design.md) |
+| 1 | CI/CD Design Document | [`docs/ci-cd-design.pdf`](docs/ci-cd-design.pdf) |
 | 2 | Jenkinsfile | [`pipeline/Jenkinsfile`](pipeline/Jenkinsfile) |
-| 3 | Infrastructure Design + Architecture Diagram | [`docs/infrastructure-design.md`](docs/infrastructure-design.md) |
+| 3 | Infrastructure Design + Architecture Diagram | [`docs/infrastructure-design.pdf`](docs/infrastructure-design.pdf) |
 | 4 | CI/CD Pipeline Diagram | [`diagrams/cicd-pipeline.svg`](diagrams/cicd-pipeline.svg) |
 | 5 | GCP Infrastructure Diagram | [`diagrams/gcp-infrastructure.svg`](diagrams/gcp-infrastructure.svg) |
 
