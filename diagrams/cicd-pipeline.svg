@@ -1,0 +1,165 @@
+<svg viewBox="0 0 780 540" xmlns="http://www.w3.org/2000/svg" style="font-family: system-ui, -apple-system, sans-serif;">
+  <title>CI/CD Pipeline — Jenkins CI + ArgoCD GitOps</title>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#5f6368"/></marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#1a73e8"/></marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#34a853"/></marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#ef7b4d"/></marker>
+  </defs>
+
+  <rect width="780" height="540" fill="#ffffff" rx="0"/>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">CI/CD Pipeline — sync-service</text>
+  <text x="390" y="46" text-anchor="middle" font-size="11" fill="#5f6368">Jenkins (CI) + ArgoCD (CD via GitOps)</text>
+
+  <!-- BRANCHES -->
+  <text x="28" y="78" font-size="10" font-weight="600" fill="#5f6368" letter-spacing="1">BRANCHES</text>
+
+  <rect x="20" y="92" width="110" height="34" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="75" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="#1a73e8">feature/*</text>
+  <text x="75" y="118" text-anchor="middle" font-size="8" fill="#5f6368">bugfix/*</text>
+
+  <rect x="20" y="140" width="110" height="30" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="75" y="159" text-anchor="middle" font-size="10" font-weight="600" fill="#1a73e8">develop</text>
+
+  <rect x="20" y="184" width="110" height="30" rx="6" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="75" y="203" text-anchor="middle" font-size="10" font-weight="600" fill="#e37400">staging</text>
+
+  <rect x="20" y="228" width="110" height="30" rx="6" fill="#fce8e6" stroke="#ea4335" stroke-width="1.5"/>
+  <text x="75" y="247" text-anchor="middle" font-size="10" font-weight="600" fill="#d93025">master</text>
+
+  <!-- JENKINS CI -->
+  <rect x="148" y="66" width="282" height="22" rx="4" fill="#d33833"/>
+  <text x="289" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">JENKINS — CI</text>
+
+  <rect x="152" y="96" width="68" height="40" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="186" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">Build</text>
+  <text x="186" y="128" text-anchor="middle" font-size="7" fill="#5f6368">Gradle</text>
+
+  <rect x="232" y="96" width="68" height="40" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="266" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">Test</text>
+  <text x="266" y="128" text-anchor="middle" font-size="7" fill="#5f6368">Unit + Sonar</text>
+
+  <rect x="312" y="96" width="68" height="40" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="346" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">Publish</text>
+  <text x="346" y="128" text-anchor="middle" font-size="7" fill="#5f6368">Docker img</text>
+
+  <line x1="220" y1="116" x2="230" y2="116" stroke="#5f6368" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="300" y1="116" x2="310" y2="116" stroke="#5f6368" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <line x1="130" y1="109" x2="150" y2="109" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <text x="266" y="150" text-anchor="middle" font-size="8" fill="#1a73e8" font-style="italic">feature/* stops at Test (CI only)</text>
+
+  <!-- GITOPS REPO (bridge between CI and CD) -->
+  <rect x="440" y="92" width="100" height="48" rx="6" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.5"/>
+  <text x="490" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#202124">GitOps Repo</text>
+  <text x="490" y="126" text-anchor="middle" font-size="7" fill="#5f6368">k8s-manifests/</text>
+  <text x="490" y="136" text-anchor="middle" font-size="7" fill="#5f6368">env/qa|staging|prod</text>
+
+  <!-- Jenkins → GitOps: update tag -->
+  <line x1="380" y1="116" x2="438" y2="116" stroke="#d33833" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="409" y="110" font-size="7" fill="#d33833">update tag</text>
+
+  <!-- ARGOCD -->
+  <rect x="568" y="66" width="200" height="22" rx="4" fill="#ef7b4d"/>
+  <text x="668" y="81" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ARGOCD — CD (GitOps)</text>
+
+  <rect x="572" y="96" width="80" height="40" rx="5" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="612" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#c45a2d">Detect</text>
+  <text x="612" y="128" text-anchor="middle" font-size="7" fill="#5f6368">Watch repo</text>
+
+  <rect x="664" y="96" width="80" height="40" rx="5" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="704" y="114" text-anchor="middle" font-size="9" font-weight="600" fill="#c45a2d">Sync</text>
+  <text x="704" y="128" text-anchor="middle" font-size="7" fill="#5f6368">Apply to GKE</text>
+
+  <line x1="652" y1="116" x2="662" y2="116" stroke="#ef7b4d" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- GitOps → ArgoCD: watch -->
+  <line x1="540" y1="116" x2="570" y2="116" stroke="#ef7b4d" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+  <text x="555" y="110" font-size="7" fill="#ef7b4d">watch</text>
+
+  <!-- Branch → env flow lines -->
+  <path d="M130,155 L490,155 L490,142" fill="none" stroke="#34a853" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+  <text x="310" y="152" text-anchor="middle" font-size="7" fill="#1e8e3e">CI → publish → update env/qa/ → ArgoCD auto-sync</text>
+
+  <path d="M130,199 L490,199 L490,142" fill="none" stroke="#f9ab00" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="310" y="196" text-anchor="middle" font-size="7" fill="#e37400">CI → publish → update env/staging/ → ArgoCD auto-sync</text>
+
+  <path d="M130,243 L490,243 L490,142" fill="none" stroke="#ea4335" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="310" y="240" text-anchor="middle" font-size="7" fill="#d93025">CI → publish → update env/prod/ → ArgoCD MANUAL sync</text>
+
+  <!-- GKE NAMESPACES -->
+  <text x="672" y="162" text-anchor="middle" font-size="10" font-weight="600" fill="#5f6368" letter-spacing="1">GKE</text>
+
+  <rect x="626" y="172" width="88" height="28" rx="5" fill="#e6f4ea" stroke="#34a853" stroke-width="1.2"/>
+  <text x="670" y="190" text-anchor="middle" font-size="9" font-weight="600" fill="#1e8e3e">ns: qa (1)</text>
+
+  <rect x="626" y="208" width="88" height="28" rx="5" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.2"/>
+  <text x="670" y="226" text-anchor="middle" font-size="9" font-weight="600" fill="#e37400">ns: staging (2)</text>
+
+  <rect x="626" y="244" width="88" height="28" rx="5" fill="#fce8e6" stroke="#ea4335" stroke-width="1.2"/>
+  <text x="670" y="262" text-anchor="middle" font-size="9" font-weight="600" fill="#d93025">ns: prod (3)</text>
+
+  <!-- ArgoCD → GKE arrows -->
+  <line x1="704" y1="136" x2="670" y2="170" stroke="#ef7b4d" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- DIVIDER -->
+  <line x1="20" y1="290" x2="760" y2="290" stroke="#dadce0" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- SAFEGUARDS -->
+  <text x="390" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#202124">Safeguards &amp; Rollback</text>
+
+  <rect x="20" y="326" width="170" height="52" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="105" y="344" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">Branch Protection</text>
+  <text x="105" y="358" text-anchor="middle" font-size="8" fill="#5f6368">2 approvals for master</text>
+  <text x="105" y="370" text-anchor="middle" font-size="8" fill="#5f6368">No direct pushes</text>
+
+  <rect x="208" y="326" width="170" height="52" rx="6" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="293" y="344" text-anchor="middle" font-size="9" font-weight="600" fill="#c45a2d">ArgoCD Manual Sync</text>
+  <text x="293" y="358" text-anchor="middle" font-size="8" fill="#5f6368">Prod requires approval</text>
+  <text x="293" y="370" text-anchor="middle" font-size="8" fill="#5f6368">QA/staging auto-sync</text>
+
+  <rect x="396" y="326" width="170" height="52" rx="6" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="481" y="344" text-anchor="middle" font-size="9" font-weight="600" fill="#c45a2d">GitOps Rollback</text>
+  <text x="481" y="358" text-anchor="middle" font-size="8" fill="#5f6368">Revert Git commit or</text>
+  <text x="481" y="370" text-anchor="middle" font-size="8" fill="#5f6368">argocd app rollback</text>
+
+  <rect x="584" y="326" width="170" height="52" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="669" y="344" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">Namespace Isolation</text>
+  <text x="669" y="358" text-anchor="middle" font-size="8" fill="#5f6368">RBAC + Network Policies</text>
+  <text x="669" y="370" text-anchor="middle" font-size="8" fill="#5f6368">ArgoCD RBAC per env</text>
+
+  <!-- SECRETS & CONFIG -->
+  <text x="390" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#202124">Secrets &amp; Config</text>
+
+  <rect x="20" y="420" width="170" height="44" rx="6" fill="#fef7e0" stroke="#f9ab00" stroke-width="1"/>
+  <text x="105" y="440" text-anchor="middle" font-size="9" font-weight="600" fill="#e37400">GCP Secret Manager</text>
+  <text x="105" y="454" text-anchor="middle" font-size="8" fill="#5f6368">Single source of truth</text>
+
+  <rect x="208" y="420" width="170" height="44" rx="6" fill="#f3e8fd" stroke="#9334e6" stroke-width="1"/>
+  <text x="293" y="440" text-anchor="middle" font-size="9" font-weight="600" fill="#7627bb">External Secrets Op</text>
+  <text x="293" y="454" text-anchor="middle" font-size="8" fill="#5f6368">GCP SM → K8s Secrets</text>
+
+  <rect x="396" y="420" width="170" height="44" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1"/>
+  <text x="481" y="440" text-anchor="middle" font-size="9" font-weight="600" fill="#1a73e8">Workload Identity</text>
+  <text x="481" y="454" text-anchor="middle" font-size="8" fill="#5f6368">No key files needed</text>
+
+  <rect x="584" y="420" width="170" height="44" rx="6" fill="#e6f4ea" stroke="#34a853" stroke-width="1"/>
+  <text x="669" y="440" text-anchor="middle" font-size="9" font-weight="600" fill="#1e8e3e">K8s ConfigMaps</text>
+  <text x="669" y="454" text-anchor="middle" font-size="8" fill="#5f6368">Per-namespace configs</text>
+
+  <!-- Flow: Secret Manager → ESO → K8s -->
+  <line x1="190" y1="442" x2="206" y2="442" stroke="#9334e6" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="20" y="482" width="740" height="44" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="36" y="500" font-size="9" font-weight="600" fill="#202124">Pipeline flow:</text>
+  <rect x="120" y="492" width="10" height="10" rx="2" fill="#d33833"/>
+  <text x="136" y="500" font-size="8" fill="#5f6368">Jenkins (CI): build, test, publish image, update GitOps repo</text>
+  <rect x="408" y="492" width="10" height="10" rx="2" fill="#ef7b4d"/>
+  <text x="424" y="500" font-size="8" fill="#5f6368">ArgoCD (CD): detect change, sync manifests to GKE</text>
+  <rect x="120" y="510" width="10" height="10" rx="2" fill="#9334e6"/>
+  <text x="136" y="518" font-size="8" fill="#5f6368">ESO: sync GCP secrets → K8s Secrets (runs in-cluster)</text>
+</svg>

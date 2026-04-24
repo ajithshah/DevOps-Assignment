@@ -1,0 +1,157 @@
+// =============================================================================
+// Jenkinsfile — sync-service CI Pipeline (Declarative, Skeleton)
+// =============================================================================
+// Jenkins handles CI only (build, test, publish).
+// ArgoCD handles CD (deploy to GKE via GitOps).
+//
+// Branch → Behavior:
+//   feature/*, bugfix/*  → CI only (build + test)
+//   develop              → CI + publish + update GitOps manifests (env/qa/)
+//   staging              → CI + publish + update GitOps manifests (env/staging/)
+//   master + tag         → CI + publish + update GitOps manifests (env/prod/)
+//
+// ArgoCD sync policy:
+//   qa, staging  → auto-sync (deploys on manifest change)
+//   prod         → manual sync (operator must approve in ArgoCD UI)
+// =============================================================================
+
+pipeline {
+    agent any
+
+    environment {
+        SERVICE_NAME    = 'sync-service'
+        REGISTRY        = 'us-central1-docker.pkg.dev/ajithshah/services'
+        ARTIFACT_TAG    = "${env.GIT_COMMIT?.take(8)}-${env.BUILD_NUMBER}"
+        TARGET_ENV      = determineEnvironment(env.BRANCH_NAME)
+        GITOPS_REPO     = 'git@github.com:ajithshah/devops-assignment.git'
+        GITOPS_BRANCH   = 'master'
+    }
+
+    options {
+        timeout(time: 20, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    stages {
+
+        // ── Stage 1: Build ──────────────────────────────────────────────
+        stage('Build') {
+            steps {
+                sh './gradlew clean build -x test'
+            }
+        }
+
+        // ── Stage 2: Test ───────────────────────────────────────────────
+        stage('Test') {
+            parallel {
+                stage('Unit Tests') {
+                    steps {
+                        sh './gradlew test'
+                    }
+                    post {
+                        always {
+                            junit '**/build/test-results/test/*.xml'
+                        }
+                    }
+                }
+                stage('SonarQube Analysis') {
+                    when { changeRequest() }   // Only on PRs
+                    steps {
+                        withSonarQubeEnv('sonarqube') {
+                            sh './gradlew sonarqube'
+                        }
+                    }
+                }
+            }
+        }
+
+        // ── Stage 3: Build & Push Docker Image ──────────────────────────
+        stage('Publish') {
+            when {
+                anyOf {
+                    branch 'develop'
+                    branch 'staging'
+                    branch 'master'
+                }
+            }
+            steps {
+                sh """
+                    docker build -t ${REGISTRY}/${SERVICE_NAME}:${ARTIFACT_TAG} .
+                    docker push ${REGISTRY}/${SERVICE_NAME}:${ARTIFACT_TAG}
+                """
+            }
+        }
+
+        // ── Stage 4: Update GitOps Manifests ────────────────────────────
+        // Jenkins updates the image tag in the GitOps repo.
+        // ArgoCD detects the change and handles deployment.
+        stage('Update GitOps Manifests') {
+            when {
+                anyOf {
+                    branch 'develop'
+                    branch 'staging'
+                    branch 'master'
+                }
+            }
+            steps {
+                script {
+                    withCredentials([
+                        sshUserPrivateKey(credentialsId: 'gitops-deploy-key',
+                                          keyFileVariable: 'SSH_KEY')
+                    ]) {
+                        sh """
+                            # Clone the GitOps manifests repo
+                            export GIT_SSH_COMMAND="ssh -i \${SSH_KEY} -o StrictHostKeyChecking=no"
+                            git clone ${GITOPS_REPO} gitops-repo
+                            cd gitops-repo
+
+                            # Update the image tag in the environment overlay
+                            cd env/${TARGET_ENV}
+                            kustomize edit set image \
+                                ${REGISTRY}/${SERVICE_NAME}=${REGISTRY}/${SERVICE_NAME}:${ARTIFACT_TAG}
+
+                            # Commit and push — ArgoCD picks up the change
+                            git config user.email "jenkins@ajithshah.com"
+                            git config user.name "Jenkins CI"
+                            git add .
+                            git commit -m "chore(${TARGET_ENV}): update ${SERVICE_NAME} to ${ARTIFACT_TAG}"
+                            git push origin ${GITOPS_BRANCH}
+                        """
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        failure {
+            slackSend channel: '#deployments',
+                      color: 'danger',
+                      message: "❌ ${SERVICE_NAME} CI failed on ${env.BRANCH_NAME}. Build: ${env.BUILD_URL}"
+        }
+        success {
+            script {
+                if (TARGET_ENV && TARGET_ENV != '') {
+                    def syncMode = (TARGET_ENV == 'prod') ? 'MANUAL sync required in ArgoCD' : 'auto-sync'
+                    slackSend channel: '#deployments',
+                              color: 'good',
+                              message: "✅ ${SERVICE_NAME} image ${ARTIFACT_TAG} published. GitOps updated for ${TARGET_ENV} (${syncMode})."
+                }
+            }
+        }
+    }
+}
+
+// =============================================================================
+// Helper Functions
+// =============================================================================
+
+def determineEnvironment(branchName) {
+    switch (branchName) {
+        case 'develop':  return 'qa'
+        case 'staging':  return 'staging'
+        case 'master':   return 'prod'
+        default:         return ''      // No deploy for feature branches
+    }
+}

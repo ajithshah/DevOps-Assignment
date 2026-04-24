@@ -1,0 +1,190 @@
+<svg viewBox="0 0 780 620" xmlns="http://www.w3.org/2000/svg" style="font-family: system-ui, -apple-system, sans-serif;">
+  <title>GCP Infrastructure — GKE + ArgoCD + ESO</title>
+
+  <defs>
+    <marker id="arr-b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#1a73e8"/></marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#34a853"/></marker>
+    <marker id="arr-d" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#00684a"/></marker>
+    <marker id="arr-o" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#ef7b4d"/></marker>
+    <marker id="arr-p" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#9334e6"/></marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#d33833"/></marker>
+  </defs>
+
+  <rect width="780" height="620" fill="#ffffff" rx="0"/>
+
+  <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">GCP Infrastructure — sync-service</text>
+  <text x="390" y="46" text-anchor="middle" font-size="11" fill="#5f6368">GKE Autopilot + ArgoCD + External Secrets Operator</text>
+
+  <!-- External: Users + Jenkins + GitOps -->
+  <rect x="300" y="60" width="120" height="32" rx="16" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="360" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#1a73e8">Users / Clients</text>
+
+  <rect x="20" y="60" width="100" height="32" rx="6" fill="#d33833"/>
+  <text x="70" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">Jenkins CI</text>
+
+  <rect x="138" y="60" width="100" height="32" rx="6" fill="#f8f9fa" stroke="#5f6368" stroke-width="1.2"/>
+  <text x="188" y="76" text-anchor="middle" font-size="9" font-weight="600" fill="#202124">GitOps Repo</text>
+
+  <!-- Jenkins → Artifact Registry -->
+  <line x1="70" y1="92" x2="70" y2="572" stroke="#d33833" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Jenkins → GitOps -->
+  <line x1="120" y1="76" x2="136" y2="76" stroke="#d33833" stroke-width="1.2" marker-end="url(#arr-r)"/>
+  <text x="128" y="70" font-size="6" fill="#d33833">tag</text>
+
+  <!-- Users → LB -->
+  <line x1="360" y1="92" x2="360" y2="124" stroke="#1a73e8" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <text x="378" y="114" font-size="7" fill="#1a73e8">HTTPS</text>
+
+  <!-- VPC -->
+  <rect x="30" y="118" width="720" height="370" rx="10" fill="none" stroke="#dadce0" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="54" y="136" font-size="9" font-weight="700" fill="#5f6368">VPC: cloudeagle-vpc — Private GKE Cluster</text>
+
+  <!-- Public Subnet + LB -->
+  <rect x="50" y="142" width="680" height="42" rx="6" fill="rgba(232,240,254,0.3)" stroke="#1a73e8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="64" y="156" font-size="8" font-weight="600" fill="#1a73e8">Public Subnet</text>
+  <rect x="280" y="158" width="180" height="22" rx="5" fill="#1a73e8"/>
+  <text x="370" y="173" text-anchor="middle" font-size="9" font-weight="600" fill="#fff">Cloud Load Balancer (HTTPS)</text>
+
+  <!-- GKE Subnet -->
+  <rect x="50" y="194" width="480" height="224" rx="7" fill="rgba(230,244,234,0.15)" stroke="#34a853" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="64" y="208" font-size="8" font-weight="600" fill="#1e8e3e">GKE Autopilot — cloudeagle-cluster</text>
+
+  <!-- ArgoCD in cluster -->
+  <rect x="66" y="218" width="110" height="38" rx="5" fill="#ef7b4d" stroke="none"/>
+  <text x="121" y="234" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">ArgoCD</text>
+  <text x="121" y="248" text-anchor="middle" font-size="7" fill="#ffd4bf">GitOps controller</text>
+
+  <!-- ESO in cluster -->
+  <rect x="66" y="266" width="110" height="38" rx="5" fill="#9334e6" stroke="none"/>
+  <text x="121" y="282" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">External Secrets</text>
+  <text x="121" y="296" text-anchor="middle" font-size="7" fill="#d4b8f0">Operator (ESO)</text>
+
+  <!-- GitOps → ArgoCD -->
+  <line x1="188" y1="92" x2="121" y2="216" stroke="#ef7b4d" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-o)"/>
+  <text x="140" y="150" font-size="7" fill="#ef7b4d" transform="rotate(-55, 140, 150)">watches</text>
+
+  <!-- Namespaces -->
+  <rect x="196" y="218" width="100" height="50" rx="5" fill="#e6f4ea" stroke="#34a853" stroke-width="1"/>
+  <text x="246" y="234" text-anchor="middle" font-size="8" font-weight="600" fill="#1e8e3e">ns: qa</text>
+  <rect x="204" y="244" width="84" height="18" rx="3" fill="#fff" stroke="#34a853" stroke-width="0.7"/>
+  <text x="246" y="257" text-anchor="middle" font-size="7" fill="#5f6368">sync-svc (1 pod)</text>
+
+  <rect x="310" y="218" width="100" height="50" rx="5" fill="#fef7e0" stroke="#f9ab00" stroke-width="1"/>
+  <text x="360" y="234" text-anchor="middle" font-size="8" font-weight="600" fill="#e37400">ns: staging</text>
+  <rect x="318" y="244" width="84" height="18" rx="3" fill="#fff" stroke="#f9ab00" stroke-width="0.7"/>
+  <text x="360" y="257" text-anchor="middle" font-size="7" fill="#5f6368">sync-svc (2 pods)</text>
+
+  <rect x="424" y="218" width="100" height="50" rx="5" fill="#fce8e6" stroke="#ea4335" stroke-width="1"/>
+  <text x="474" y="234" text-anchor="middle" font-size="8" font-weight="600" fill="#d93025">ns: prod</text>
+  <rect x="432" y="244" width="84" height="18" rx="3" fill="#fff" stroke="#ea4335" stroke-width="0.7"/>
+  <text x="474" y="257" text-anchor="middle" font-size="7" fill="#5f6368">sync-svc (3 pods)</text>
+
+  <!-- LB → namespaces -->
+  <line x1="330" y1="180" x2="246" y2="216" stroke="#34a853" stroke-width="1" marker-end="url(#arr-g)"/>
+  <line x1="370" y1="180" x2="360" y2="216" stroke="#f9ab00" stroke-width="1"/>
+  <circle cx="360" cy="218" r="2" fill="#f9ab00"/>
+  <line x1="410" y1="180" x2="474" y2="216" stroke="#ea4335" stroke-width="1"/>
+  <circle cx="474" cy="218" r="2" fill="#ea4335"/>
+
+  <!-- ArgoCD → namespaces -->
+  <line x1="176" y1="237" x2="194" y2="237" stroke="#ef7b4d" stroke-width="1.2" marker-end="url(#arr-o)"/>
+
+  <!-- HPA + Network Policy -->
+  <rect x="196" y="280" width="160" height="28" rx="4" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="276" y="296" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">HPA: CPU 60% · min 3 · max 10</text>
+
+  <rect x="368" y="280" width="140" height="28" rx="4" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="438" y="296" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Network Policies + RBAC</text>
+
+  <!-- Rolling update info -->
+  <rect x="196" y="316" width="312" height="28" rx="4" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="352" y="334" text-anchor="middle" font-size="8" font-weight="600" fill="#c45a2d">Rolling Update: maxSurge=1, maxUnavailable=0 · Readiness probes · PDB</text>
+
+  <!-- ArgoCD sync policies -->
+  <rect x="196" y="352" width="312" height="28" rx="4" fill="#fef0e8" stroke="#ef7b4d" stroke-width="1"/>
+  <text x="352" y="370" text-anchor="middle" font-size="8" font-weight="600" fill="#c45a2d">ArgoCD: qa/staging auto-sync · prod manual sync · drift detection</text>
+
+  <!-- Data Subnet -->
+  <rect x="550" y="194" width="200" height="100" rx="7" fill="rgba(0,104,74,0.06)" stroke="#00684a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="564" y="208" font-size="8" font-weight="600" fill="#00684a">Data Subnet</text>
+  <rect x="568" y="222" width="164" height="52" rx="8" fill="#00684a"/>
+  <text x="650" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">MongoDB Atlas</text>
+  <text x="650" y="256" text-anchor="middle" font-size="7" fill="#a8e6cf">Private Service Connect</text>
+  <text x="650" y="268" text-anchor="middle" font-size="7" fill="#a8e6cf">us-central1 · Replica Set</text>
+
+  <!-- Pods → MongoDB -->
+  <line x1="524" y1="252" x2="566" y2="248" stroke="#00684a" stroke-width="1.5" marker-end="url(#arr-d)"/>
+  <text x="544" y="242" font-size="7" fill="#00684a">27017</text>
+
+  <!-- Cloud NAT + private cluster -->
+  <rect x="50" y="390" width="120" height="24" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="110" y="406" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Cloud NAT (egress)</text>
+
+  <rect x="186" y="390" width="150" height="24" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="261" y="406" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Private cluster · No pub IPs</text>
+
+  <rect x="350" y="390" width="150" height="24" rx="5" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="425" y="406" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Authorized networks only</text>
+
+  <!-- Observability stack (in-cluster) -->
+  <rect x="550" y="316" width="190" height="100" rx="7" fill="rgba(98,23,115,0.06)" stroke="#621773" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="564" y="332" font-size="8" font-weight="600" fill="#621773">Observability Stack (in-cluster)</text>
+
+  <rect x="562" y="340" width="80" height="28" rx="4" fill="#621773"/>
+  <text x="602" y="354" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">Victoria</text>
+  <text x="602" y="364" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">Metrics</text>
+
+  <rect x="650" y="340" width="80" height="28" rx="4" fill="#f46800"/>
+  <text x="690" y="358" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Grafana</text>
+
+  <rect x="562" y="376" width="80" height="28" rx="4" fill="#2c3239"/>
+  <text x="602" y="394" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Loki</text>
+
+  <rect x="650" y="376" width="80" height="28" rx="4" fill="#f8f9fa" stroke="#dadce0" stroke-width="1"/>
+  <text x="690" y="387" text-anchor="middle" font-size="6" font-weight="600" fill="#202124">vmalert +</text>
+  <text x="690" y="397" text-anchor="middle" font-size="6" font-weight="600" fill="#202124">Alertmanager</text>
+
+  <!-- Pods → Prometheus (metrics) -->
+  <line x1="516" y1="302" x2="560" y2="348" stroke="#621773" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="548" y="318" font-size="6" fill="#621773">metrics</text>
+
+  <!-- Prometheus → Grafana -->
+  <line x1="642" y1="354" x2="648" y2="354" stroke="#f46800" stroke-width="1"/>
+
+  <!-- Platform services divider -->
+  <line x1="20" y1="500" x2="760" y2="500" stroke="#dadce0" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="390" y="522" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">GCP Platform Services</text>
+
+  <rect x="20" y="538" width="110" height="46" rx="6" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.2"/>
+  <text x="75" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#e37400">Secret Manager</text>
+  <text x="75" y="570" text-anchor="middle" font-size="7" fill="#5f6368">MongoDB URI · API keys</text>
+
+  <rect x="146" y="538" width="110" height="46" rx="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.2"/>
+  <text x="201" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#1a73e8">Workload Identity</text>
+  <text x="201" y="570" text-anchor="middle" font-size="7" fill="#5f6368">K8s SA → GCP SA</text>
+
+  <rect x="272" y="538" width="110" height="46" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <text x="327" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Artifact Registry</text>
+  <text x="327" y="570" text-anchor="middle" font-size="7" fill="#5f6368">Docker images</text>
+
+  <rect x="398" y="538" width="110" height="46" rx="6" fill="#fce8e6" stroke="#ea4335" stroke-width="1.2"/>
+  <text x="453" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#d93025">Cert Manager</text>
+  <text x="453" y="570" text-anchor="middle" font-size="7" fill="#5f6368">Google-managed TLS</text>
+
+  <rect x="524" y="538" width="110" height="46" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <text x="579" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Cloud Storage</text>
+  <text x="579" y="570" text-anchor="middle" font-size="7" fill="#5f6368">Loki log retention</text>
+
+  <rect x="650" y="538" width="110" height="46" rx="6" fill="#f8f9fa" stroke="#dadce0" stroke-width="1.2"/>
+  <text x="705" y="556" text-anchor="middle" font-size="8" font-weight="600" fill="#202124">Cloud NAT</text>
+  <text x="705" y="570" text-anchor="middle" font-size="7" fill="#5f6368">Outbound egress</text>
+
+  <!-- ESO → Secret Manager -->
+  <line x1="121" y1="304" x2="75" y2="536" stroke="#9334e6" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arr-p)"/>
+  <text x="80" y="430" font-size="7" fill="#9334e6" transform="rotate(-75, 80, 430)">fetch secrets</text>
+
+  <!-- Jenkins → Artifact Registry -->
+  <circle cx="70" cy="572" r="3" fill="#d33833"/>
+  <text x="70" y="590" text-anchor="middle" font-size="7" fill="#d33833">push images</text>
+</svg>
